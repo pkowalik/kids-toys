@@ -1,0 +1,8 @@
+HELLO    | am_puck | 1.15 | Hello! Hello! Say something!
+READY    | am_puck | 1.15 | Your turn!
+PRETTY   | am_puck | 1.15 | Pretty bird! Pretty bird!
+CRACKER  | am_puck | 1.15 | Cracker? Yum yum yum!
+JOKE1    | am_puck | 1.05 | What do you call a parrot in the rain? A wet bird!
+JOKE2    | am_puck | 1.05 | Knock knock! Who's there? Me! Ha ha, it's always me!
+JOKE3    | am_puck | 1.05 | Why did the parrot sit on the clock? To be on time!
+NIGHT    | am_puck | 1.00 | Night night!

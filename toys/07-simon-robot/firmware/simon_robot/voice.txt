@@ -1,0 +1,25 @@
+HELLO    | am_fenrir | 1.02 | Hello! I am the Simon robot. Say, let's play!
+RULES    | am_fenrir | 1.00 | If I say Simon says, do it! If I don't say Simon says, freeze like a statue!
+S_ARMS   | am_fenrir | 1.02 | Simon says, wave your arms!
+S_JUMP   | am_fenrir | 1.02 | Simon says, jump up and down!
+S_DANCE  | am_fenrir | 1.02 | Simon says, dance!
+S_WIGGLE | am_fenrir | 1.02 | Simon says, wiggle your whole body!
+S_BIRD   | am_fenrir | 1.02 | Simon says, flap like a bird!
+S_TURN   | am_fenrir | 1.02 | Simon says, turn all the way around!
+N_ARMS   | am_fenrir | 1.02 | Wave your arms!
+N_JUMP   | am_fenrir | 1.02 | Jump up and down!
+N_DANCE  | am_fenrir | 1.02 | Dance!
+N_WIGGLE | am_fenrir | 1.02 | Wiggle your whole body!
+N_BIRD   | am_fenrir | 1.02 | Flap like a bird!
+N_TURN   | am_fenrir | 1.02 | Turn all the way around!
+YES1     | am_fenrir | 1.05 | Great moves!
+YES2     | am_fenrir | 1.05 | Wow! Look at you go!
+STILL1   | am_fenrir | 1.05 | Super statue! You didn't move at all!
+STILL2   | am_fenrir | 1.05 | I couldn't trick you!
+CAUGHT   | am_fenrir | 1.05 | Aha! I saw you move! Simon didn't say so!
+MORE     | am_fenrir | 1.05 | Bigger! I can't see you moving yet!
+WIN      | am_fenrir | 1.02 | You are a Simon says champion!
+DONE     | am_fenrir | 1.02 | That was fun! Say, let's play, to play again.
+DARK     | am_fenrir | 1.00 | It's too dark for me. Can we turn on a light?
+STEP     | am_fenrir | 1.00 | Stand where I can see you, two big steps away.
+BYE      | am_fenrir | 0.98 | Robot nap time. Beep.

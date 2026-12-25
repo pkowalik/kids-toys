@@ -1,0 +1,12 @@
+HELLO    | af_heart | 0.85 | Hello, little one.
+MORNING  | af_heart | 0.90 | Good morning! Did you sleep well?
+NIGHT    | af_heart | 0.75 | Good night. Sweet dreams.
+BREATHE  | af_heart | 0.72 | Let's breathe together. Watch my tummy.
+IN       | af_heart | 0.70 | In.
+OUT      | af_heart | 0.70 | And out.
+WELL     | af_heart | 0.75 | That was lovely.
+HUG      | af_heart | 0.85 | Mmm. I love hugs.
+GROWNUP  | af_heart | 0.82 | If something is wrong, let's go and tell a grown up.
+STORY1   | af_heart | 0.78 | Once, a small bear could not fall asleep. So he counted the quiet things. The moon was quiet. The snow was quiet. The big tree was quiet. And soon, the small bear was quiet too.
+STORY2   | af_heart | 0.78 | Once, a little star was afraid of the dark. Look down, said the moon. So the star looked down, and saw a child, looking up and smiling. And the star was not afraid any more.
+STORY3   | af_heart | 0.78 | Once, a snail walked all the way home. It took her the whole day. When she got there, she laughed. My home was on my back all along. And she curled up inside, and slept.

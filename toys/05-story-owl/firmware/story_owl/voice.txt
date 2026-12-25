@@ -1,0 +1,19 @@
+HELLO    | bf_emma | 0.95 | Hoo hoo, hello! Say, tell me a story.
+WHICH    | bf_emma | 0.92 | Shall we go to the forest, or to the sea?
+F_START  | bf_emma | 0.90 | You tiptoe into the forest. Leaves crunch under your feet. Something is shaking inside a bush! Do you look inside, or do you hide?
+F_LOOK   | bf_emma | 0.90 | You look inside. It is a tiny hedgehog, stuck in a flower pot! Do you help him, or do you sing to him?
+F_HIDE   | bf_emma | 0.90 | You hide behind a big tree. Out of the bush comes a baby fox. She has lost her way home. Do you help her, or do you sing to her?
+F_HELP   | bf_emma | 0.90 | You help, very gently. Hooray! Your new friend jumps for joy, and shows you a secret path, full of glowing mushrooms. You both walk home by their light. The end!
+F_SING   | bf_emma | 0.90 | You sing your softest song. One by one, all the animals come to listen, and one of them is your friend's mother. She gives you a big, warm, furry hug. The end!
+S_START  | bf_emma | 0.90 | You sail out on a little blue boat. Splash! Something swims under you. Do you look down, or do you hide under your hat?
+S_LOOK   | bf_emma | 0.90 | You look down. It is a whale, and she is smiling at you! She lost her favourite shell. Do you help her, or do you sing to her?
+S_HIDE   | bf_emma | 0.90 | You hide under your hat. Tap, tap, tap! A penguin is knocking on it. He cannot find his friends. Do you help him, or do you sing to him?
+S_HELP   | bf_emma | 0.90 | You help, and you search high and low. And there it is, right behind you, all along! You laugh and laugh, and share a sandwich in the sun. The end!
+S_SING   | bf_emma | 0.90 | You sing a sailor's song. The waves begin to dance, the seagulls clap their wings, and everybody finds everybody. What a party! The end!
+AGAIN    | bf_emma | 0.92 | Would you like another story?
+PARDON   | bf_emma | 0.92 | Hmm? Tell me again.
+CHOOSE   | bf_emma | 0.92 | Take your time. Which one do you choose?
+BYE      | bf_emma | 0.90 | Good night. Hoo hoo.
+FACT1    | bf_emma | 0.92 | Did you know? An owl can turn its head almost all the way around!
+FACT2    | bf_emma | 0.92 | Did you know? Owls fly so quietly that you can hardly hear them.
+FACT3    | bf_emma | 0.92 | Did you know? A baby owl is called an owlet.

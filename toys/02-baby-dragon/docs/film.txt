@@ -1,0 +1,6 @@
+1 hear time to hatch
+12 hear breathe fire
+17 hear fly dragon
+21 touch 0
+25.5 hear dance dragon
+29.5 end

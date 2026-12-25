@@ -1,0 +1,4 @@
+HELLO    | am_michael | 0.90 | Rawr! Hello, small human.
+TICKLE   | am_michael | 1.05 | Hee hee! That tickles!
+YUM      | am_michael | 0.90 | Yum! Leaves! I only eat leaves.
+SCARY    | am_michael | 0.95 | Ooh, that was a good roar! My turn!

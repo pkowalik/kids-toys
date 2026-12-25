@@ -1,0 +1,3 @@
+CLASS    | af_bella | 1.00 | Puppy school! Watch my trick. If you like it, pat my head.
+LEARNED  | af_bella | 1.05 | I learned it! Now say the magic words.
+FORGOT   | af_bella | 1.00 | I don't know that one yet. Let's go to puppy school!

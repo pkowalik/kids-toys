@@ -1,0 +1,10 @@
+HELLO    | bm_fable | 1.00 | Ahoy! Say, find the treasure!
+START    | bm_fable | 1.00 | Hide my treasure chest, then carry me around. I can feel when it is near!
+COLD     | bm_fable | 1.00 | Brr. Freezing cold!
+COLDER_  | bm_fable | 1.00 | Colder.
+WARMER_  | bm_fable | 1.00 | Warmer!
+HOT      | bm_fable | 1.02 | Hot, hot, hot! It's very close!
+GOTIT    | bm_fable | 1.02 | Treasure! We found the treasure!
+LOST     | bm_fable | 1.00 | I can't feel the treasure. Is the chest switched on?
+PINCH    | bm_fable | 1.00 | Tickle tickle!
+BYE      | bm_fable | 0.95 | Good night, me hearties.
