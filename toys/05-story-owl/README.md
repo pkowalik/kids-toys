@@ -38,10 +38,11 @@ Everything in [the shared parts list](../../docs/PARTS.md#for-every-toy), and:
 | 4xAA holder and NiMH cells | 1 | door |
 | slide switch | 1 | recess in the door |
 | WS2812 light on a 10 mm board | 1 | behind the moon, G7 |
-| resettable fuse 1.5 A hold | 1 | red battery lead |
+| resettable fuse 1.5 A hold | 1 | the battery holder's own red lead, within 20 mm of the holder |
 | Schottky diode 1N5817 | 1 | regulator to brain |
 | 100 kOhm resistor | 2 | battery reading on G8 |
 | copper foil pad | 2 | inside the wings: G5 left, G6 right |
+| resettable fuse 0.35 A hold | 3 | one in each motor's own red lead, checked on the bench |
 
 **Screws and small hardware**
 
@@ -62,7 +63,7 @@ Everything in [the shared parts list](../../docs/PARTS.md#for-every-toy), and:
 
 ## Print
 
-About **480 g of PLA**, supports not counted. 0.4 mm nozzle. The [3MF files](hardware/3mf) hold the whole toy, already laid out with these settings; the [STL files](hardware/stl) are single parts.
+About **480 g of filament**, supports not counted. Tough PLA or PETG for the outer shells: plain PLA can break into sharp pieces. 0.4 mm nozzle. The [3MF files](hardware/3mf) hold the whole toy, already laid out with these settings; the [STL files](hardware/stl) are single parts.
 
 | Part | Copies | Color | Walls | Infill | Grams | Tip |
 |---|---|---|---|---|---|---|

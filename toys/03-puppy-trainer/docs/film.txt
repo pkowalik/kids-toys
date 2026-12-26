@@ -1,0 +1,9 @@
+2 hear go for a walk
+8.5 hear puppy school
+17 touch 0
+21 hear sit down
+26 hear dance puppy
+31 hear puppy school
+40 touch 0
+45 hear sit down
+50 end

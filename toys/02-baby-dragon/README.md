@@ -42,6 +42,7 @@ Everything in [the shared parts list](../../docs/PARTS.md#for-every-toy), and:
 | 5 V regulator | 1 | bottom door, front |
 | slide switch | 1 | recess under the bottom door |
 | copper foil pads | 2 | G5 under the crown, G6 behind the belly with a hole for the light |
+| resettable fuse 0.35 A hold | 3 | one in each motor's own red lead, checked on the bench |
 
 **Screws and small hardware**
 
@@ -58,7 +59,7 @@ Everything in [the shared parts list](../../docs/PARTS.md#for-every-toy), and:
 
 ## Print
 
-About **550 g of PLA**, supports not counted. 0.4 mm nozzle. The [3MF files](hardware/3mf) hold the whole toy, already laid out with these settings; the [STL files](hardware/stl) are single parts.
+About **550 g of filament**, supports not counted. Tough PLA or PETG for the outer shells: plain PLA can break into sharp pieces. 0.4 mm nozzle. The [3MF files](hardware/3mf) hold the whole toy, already laid out with these settings; the [STL files](hardware/stl) are single parts.
 
 | Part | Copies | Color | Walls | Infill | Grams | Tip |
 |---|---|---|---|---|---|---|

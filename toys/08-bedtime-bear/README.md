@@ -43,9 +43,10 @@ Everything in [the shared parts list](../../docs/PARTS.md#for-every-toy), and:
 | AA NiMH cell | 4 | battery holder |
 | Foil disc 18 mm | 2 | behind the paw pads: right G5 (pad 0), left G6 (pad 1) |
 | 100k resistor | 2 | battery divider to G8 |
-| Resettable fuse, 1.5 A hold | 1 | red battery lead |
+| Resettable fuse, 1.5 A hold | 1 | the battery holder's own red lead, within 20 mm of the holder |
 | JST SM 2-pin plug and socket | 1 | battery only |
 | 4-pin 2.54 mm jumper housing | 1 | signals to the servo board |
+| resettable fuse 0.35 A hold | 2 | one in each motor's own red lead, checked on the bench |
 
 **Screws and small hardware**
 
@@ -61,7 +62,7 @@ Everything in [the shared parts list](../../docs/PARTS.md#for-every-toy), and:
 
 ## Print
 
-About **540 g of PLA**, supports not counted. 0.4 mm nozzle. The [3MF files](hardware/3mf) hold the whole toy, already laid out with these settings; the [STL files](hardware/stl) are single parts.
+About **540 g of filament**, supports not counted. Tough PLA or PETG for the outer shells: plain PLA can break into sharp pieces. 0.4 mm nozzle. The [3MF files](hardware/3mf) hold the whole toy, already laid out with these settings; the [STL files](hardware/stl) are single parts.
 
 | Part | Copies | Color | Walls | Infill | Grams | Tip |
 |---|---|---|---|---|---|---|

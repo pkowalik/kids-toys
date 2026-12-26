@@ -28,7 +28,8 @@ Wire and test the electronics on the table first: see [WIRING](../../../docs/WIR
 
 4. **Solder the power wires**
    - Work with no battery. Cover every joint with heat-shrink.
-   - Battery socket red → 1.5 A fuse → switch. The other switch lug goes to VIN on the Pololu S9V11F5 regulator (item 2836), and on to a red lead for the servo board's V+.
+   - Put a small resettable fuse, about 0.35 A hold, into the red lead of each motor.
+   - Solder the 1.5 A fuse into the holder's own red lead, within 2 cm of the holder and before any plug. From there: plug → switch. The other switch lug goes to VIN on the Pololu S9V11F5 regulator (item 2836), and on to a red lead for the servo board's V+.
    - Battery black goes to GND on the regulator, and on to a black lead for the servo board.
    - VOUT → diode → 5V on the brain, with the diode's stripe toward the brain. GND goes to G.
 

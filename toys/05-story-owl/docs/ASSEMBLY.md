@@ -51,7 +51,8 @@ Wire and test the electronics on the table first: see [WIRING](../../../docs/WIR
 
 10. **Solder the power wires**
    - Work with no cells in the holder. Cover every joint with heat-shrink.
-   - Holder red goes to the 1.5 A fuse, then the switch. The other lug goes to VIN on the regulator, and to V+ on the servo board.
+   - Put a small resettable fuse, about 0.35 A hold, into the red lead of each motor.
+   - Solder the 1.5 A fuse into the holder's own red lead, within 2 cm of the holder and before any plug. From there it goes to the switch. The other lug goes to VIN on the regulator, and to V+ on the servo board.
    - Holder black goes to GND on both.
    - VOUT goes through the diode to 5V on the brain, stripe toward the brain.
    - Two 100 kΩ resistors in a row from switched red to black: their middle goes to G8.
