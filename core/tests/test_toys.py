@@ -200,3 +200,35 @@ def test_motors_rest_most_of_the_time(toy, players, tmp_path):
             on = on + 1 if float(r[f"us{i}"]) > 0 else 0
             longest = max(longest, on)
         assert longest * 0.02 < 16, f"plug {i} stayed on for {longest * 0.02:.0f} s"
+
+
+def moving(rows, names, since):
+    late = [r for r in rows if float(r["t"]) > since]
+    return max(max(float(r[n]) for r in late) - min(float(r[n]) for r in late) for n in names)
+
+
+def test_motion_board_may_sit_any_way_round(players, tmp_path):
+    """It learns which way is up, stops dead when tipped, and stays off in the hand whatever it hears."""
+    p, legs = players["04-stompy-dinosaur"], ["hip_l", "hip_r", "foot_l", "foot_r", "jaw", "tail"]
+    say = phrases(TOYS[IDS.index("04-stompy-dinosaur")])
+    walk = next(x for x in say if "walk" in x)
+    for up, tipped in (("0 1 0", "0 .7 .7"), ("0 0 1", "1 0 0"), ("-1 0 0", "0 0 1")):
+        rows = run(p, [f"0 feel {up}", f"6 hear {walk}", "20 end"], tmp_path)
+        assert moving(rows, legs[:4], 6) > 5
+        rows = run(p, [f"0 feel {up}", f"6 hear {walk}", f"8 feel {tipped}", f"9 hear {walk}", "10 loud", "11 touch 0", "20 end"], tmp_path)
+        assert moving(rows, legs, 8.6) < 0.01
+        assert all(float(r[f"us{i}"]) == 0 for r in rows if float(r["t"]) > 8.6 for i in range(6))
+        rows = run(p, [f"0 feel {up}", f"8 feel {tipped}", f"12 feel {up}", f"16 hear {walk}", "22 end"], tmp_path)
+        assert moving(rows, legs[:4], 16) > 5
+
+
+def test_carried_level_counts_as_held(players, tmp_path):
+    """Carried about without tipping it: the shaking gives it away while its motors rest."""
+    shake = [f"{8 + 0.1 * i:.2f} feel 0 {0.15 * (-1) ** (i // 2)} 1" for i in range(30)]
+    rows = run(players["09-treasure-crab"], ["0 feel 0 0 1", *shake, "10.5 hear go left", "11 end"], tmp_path)
+    assert moving(rows, ["wheel_f", "wheel_b"], 10.4) < 0.01
+
+
+def test_crab_stays_put_without_motion_board(players, tmp_path):
+    rows = run(players["09-treasure-crab"], ["0 nosensor", "5 hear go left", "8 hear dance crab", "14 end"], tmp_path)
+    assert moving(rows, ["wheel_f", "wheel_b"], 0) < 0.01

@@ -18,11 +18,12 @@ These are aims, not promises. A bad print, a loose screw or a changed part can u
 
 1. **Pull test.** Pull hard on the head, every leg, ear, horn, wing, tail, eye and button (about 7 kg, like a heavy bag). Nothing may come off, crack or loosen. Push hard on the eyes with your thumb too: they must not sink in. Lean on the tail, the back and the battery door with your palm (about 13 kg): nothing may give way.
 2. **Small parts test.** Anything that does come off and fits inside a toilet-paper tube is a choking hazard. Fix it before anyone plays.
-3. **Drop test.** Drop it four times from table height (about 90 cm) onto a hard floor, with the batteries in. No cracks, no sharp pieces, no open battery door. Ordinary PLA is brittle: if your printer can print tough PLA or PETG, use that for the outer shells.
+3. **Drop test.** Drop it four times from table height (about 90 cm) onto a hard floor, with the batteries in. No cracks, no sharp pieces, no open battery door. Ordinary PLA is brittle: print the outer shells in tough PLA or PETG. This one is a must before a child gets the toy.
 4. **Finger test.** With the motors running, put your own little finger or a pencil everywhere a child could. It must be able to get out.
 5. **Edge test.** Run your hand all over it. Sand anything sharp.
 6. **Heat test.** After 15 minutes of play nothing should feel hot. The motors get warm. Then hold one leg or wing still while it tries to move, for two minutes: it must cut out or stay cool enough to touch, and the plastic must stay hard.
-7. **Wiring.** Have someone who knows electronics check it before the first use.
+7. **Pick-up test** (unicorn, puppy, dinosaur, crab). Switch it on standing, let it walk or roll, then lift it, tilt it, and carry it around level. Every motor must stop within a moment and stay off until it stands again. (The crab's eyes may still move during a hunt.)
+8. **Wiring.** Have someone who knows electronics check it before the first use.
 
 ## Every time
 

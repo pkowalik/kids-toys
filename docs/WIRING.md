@@ -29,7 +29,8 @@ brain G7 ── light, data in      5 V and GND ── light
 5. Heat-shrink every joint. Keep wires away from moving parts and give them slack at every joint.
 6. Take the batteries out before you change any wire.
 7. Put a small resettable fuse (about 0.35 A hold) into the red lead of **each motor**. The program lets motors rest, but a leg that a child holds still, or a broken signal wire, could otherwise heat a motor inside the plastic. Check on the table that it cuts out within about a minute when you block the motor, and not while the toy moves.
-8. The camera board and the treasure chest have their own drawings on their toys' pages.
+8. The motion board may sit any way round. Switch the toy on while it stands on the floor: it learns which way is up in the first two seconds, and it doesn't move before that. In somebody's hands all motors switch off.
+9. The camera board and the treasure chest have their own drawings on their toys' pages.
 
 **First test, on the table:** batteries in, switch on. Nothing should get warm. Then open the Serial Monitor (see [SETUP](SETUP.md)): it should say `motors ok, sound ok, ears ok`.
 

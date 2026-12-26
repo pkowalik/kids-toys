@@ -69,6 +69,7 @@ class Body {
   virtual void listenTo(bool on) { (void)on; }
   virtual void record(int ms) { (void)ms; }          // parrot: keep a few seconds in memory
   virtual void playBack(float pitch) { (void)pitch; }  // and say them back, then forget them
+  virtual bool feelsLift() { return true; }          // false: no motion board found
   virtual int extra(int what) { (void)what; return 0; }  // toy's own sensors
 };
 
@@ -85,10 +86,14 @@ class Toy {
   virtual void idle() {}               // called now and then while nothing happens
   virtual void every(float dt) { (void)dt; }  // called 50 times a second
   virtual void doIt(int code) { (void)code; }
+  virtual float tipAngle() const { return 35; }                   // tilted further than this: somebody picked it up
+  virtual bool movesInHand(int joint) const { (void)joint; return false; }  // everything else stays off while it is held
+  virtual bool isWheel(int joint) const { (void)joint; return false; }
 
   void begin(Body *body, uint32_t seed);
   void tick(float dt);
   void tell(const Event &e);
+  void feel(float x, float y, float z);  // from the motion board, 50 times a second, 1 = gravity
 
   // For the toys' own code
   void play(const Act &act);
@@ -109,6 +114,8 @@ class Toy {
   void wake();
   void trim(int joint, float degrees) { trim_[joint] = degrees; }
   void battery(float volts);
+  bool held() const { return held_; }
+  bool resting() const;  // no motor is on
   bool tired() const { return tired_; }
   Body *body() { return body_; }
   void homeAll(float ms);
@@ -120,6 +127,7 @@ class Toy {
 
  protected:
   void send(int joint);
+  void hold(bool on);
   const Joint *joints_;
   int n_;
   Body *body_ = nullptr;
@@ -133,6 +141,8 @@ class Toy {
   int glowRgb_ = 0;
   bool asleep_ = false, tired_ = false, wasTalking_ = false;
   float lowFor_ = 0, legs_ = 0;
+  bool held_ = false, knows_ = false;  // in somebody's hands; has learned which way is up
+  float up_[3] = {}, now_[3] = {}, slow_[3] = {}, calm_ = 0, tilt_ = 0, shake_ = 0;
   uint32_t rnd_ = 1;
 };
 

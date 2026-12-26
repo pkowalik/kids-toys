@@ -6,7 +6,7 @@ Say "walk on" to the unicorn. Teach the puppy a trick. Roar at the dinosaur, and
 
 | | Toy | What it does | Motors |
 |---|---|---|---|
-| *3D files coming soon* | **[Unicorn](toys/01-unicorn)** | Walks, trots, munches and startles like a horse. Its program is ready | 12 |
+| <img src="toys/01-unicorn/docs/toy.jpg" width="170"> | **[Unicorn](toys/01-unicorn)** | Walks, trots, munches and startles like a horse | 12 |
 | <img src="toys/02-baby-dragon/docs/toy.jpg" width="170"> | **[Baby dragon](toys/02-baby-dragon)** | Hatches, purrs, blows pretend fire. *Easiest to build* | 3 |
 | <img src="toys/03-puppy-trainer/docs/toy.jpg" width="170"> | **[Puppy trainer](toys/03-puppy-trainer)** | Learns the tricks a child pats it for | 7 |
 | *3D files coming soon* | **[Stompy dinosaur](toys/04-stompy-dinosaur)** | Waddles, stomps, answers a roar. Its program is ready | 6 |
@@ -16,7 +16,7 @@ Say "walk on" to the unicorn. Teach the puppy a trick. Roar at the dinosaur, and
 | <img src="toys/08-bedtime-bear/docs/toy.jpg" width="170"> | **[Bedtime bear](toys/08-bedtime-bear)** | Breathes slowly, hums, tells tiny stories | 2 |
 | *3D files coming soon* | **[Treasure crab](toys/09-treasure-crab)** | "Warmer! Colder!" on a treasure hunt. Its program is ready | 5 |
 
-> **Status:** 6 of the nine toys are complete with 3D files, the rest are coming. They are designed, programmed and simulated, but **nobody has built one yet**. They are meant for ages 4 and up with an adult nearby. Read [Safety](docs/SAFETY.md) before a child plays with one, and have somebody who knows electronics check your wiring.
+> **Status:** 7 of the nine toys are complete with 3D files, the rest are coming. They are designed, programmed and simulated, but **nobody has built one yet**. They are meant for ages 4 and up with an adult nearby. Read [Safety](docs/SAFETY.md) before a child plays with one, and have somebody who knows electronics check your wiring.
 
 ## Why they're different
 

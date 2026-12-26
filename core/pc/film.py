@@ -68,8 +68,9 @@ def build(d, shapes, groups, walk=False, force=0.17, wall="#bfe3df", floor="#e9d
     m = s.add_material(name="floor", rgba=rgba(floor))
     m.reflectance = 0.04
     w.add_geom(name="floor", type=mujoco.mjtGeom.mjGEOM_PLANE, size=[4, 4, .1], material="floor", friction=[.8, .01, .001], conaffinity=3)
-    w.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[4, .02, 1.6], pos=[0, 1.3, 1.6], rgba=rgba(wall), contype=0, conaffinity=0)
-    w.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[4, .015, .045], pos=[0, 1.27, .045], rgba=[1, 1, 1, 1], contype=0, conaffinity=0)
+    for side, size, pos in ((0, [4, .02], [0, 1.3]), (1, [.02, 4], [1.9, 0]), (2, [.02, 4], [-1.9, 0])):  # back, right and left wall
+        for thick, high, color in ((0, 1.6, rgba(wall)), (.02, .045, [1, 1, 1, 1])):
+            w.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[size[0] + thick * (side > 0), size[1] + thick * (side == 0), high], pos=[*pos, high], rgba=color, contype=0, conaffinity=0)
     w.add_geom(type=mujoco.mjtGeom.mjGEOM_CYLINDER, size=[.42, .002, 0], pos=[0, 0, 0], rgba=rgba("#f6f1e7"), contype=0, conaffinity=0)
     bodies, jnames = [], []
     foot = np.vstack([(shapes[d['bodies'][b]['shape']][0] @ mat(d['bodies'][b])[:3, :3].T + mat(d['bodies'][b])[:3, 3])[:, :2] for g in groups for b in g['bodies']]) / 1000

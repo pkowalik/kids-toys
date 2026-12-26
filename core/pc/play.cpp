@@ -1,7 +1,7 @@
 // Runs a toy's real code on a computer: reads a little play script, writes what the toy did.
 //   g++ -std=c++17 -I core/KidsToys/src -DTOY='"toys/01-unicorn/firmware/unicorn/toy.h"' core/pc/play.cpp core/KidsToys/src/kt_core.cpp core/KidsToys/src/kt_synth.cpp -o play
 //   ./play script.txt trace.csv sound.wav
-// A script has lines such as:  1.5 hear walk   |   4 touch 0   |   5 letgo 0   |   6 loud   |   7 lift   |   8 down   |   9 see 1   |   20 end
+// A script has lines such as:  1.5 hear walk   |   4 touch 0   |   5 letgo 0   |   6 loud   |   7 lift   |   8 down   |   9 see 1   |   9 feel 0 1 0   |   20 end
 #include <algorithm>
 #include <cstdio>
 #include <cstdlib>
@@ -62,6 +62,9 @@ struct PcBody : Body {
     note += " repeats";
     said.clear();
   }
+  float g[4] = {0, 0, 0, 0};  // what the motion board feels, once the script has a "feel x y z" line
+  bool sensor = true;
+  bool feelsLift() override { return sensor; }
   int extra(int w) override { return w >= 0 && w < 8 ? extras[w] : 0; }
 };
 
@@ -106,11 +109,14 @@ int main(int argc, char **argv) {
       else if (x.what == "loud") toy.tell({LOUD, 0});
       else if (x.what == "lift") toy.tell({LIFTED, 0});
       else if (x.what == "down") toy.tell({PUT_DOWN, 0});
+      else if (x.what == "feel") { sscanf(x.rest.c_str(), "%f %f %f", body.g, body.g + 1, body.g + 2); body.g[3] = 1; }
+      else if (x.what == "nosensor") body.sensor = false;
       else if (x.what == "see") toy.tell({SEEN, atoi(x.rest.c_str())});
       else if (x.what == "volts") toy.battery((float)atof(x.rest.c_str()));
       else if (x.what == "extra") { int a, b; if (sscanf(x.rest.c_str(), "%d %d", &a, &b) == 2) body.extras[a & 7] = b; }
       else { std::cerr << "unknown word in script: " << x.what << "\n"; return 1; }
     }
+    if (body.g[3] > 0) toy.feel(body.g[0], body.g[1], body.g[2]);
     toy.tick((float)dt);
     fprintf(out, "%.2f", body.now);
     for (int j = 0; j < toy.joints(); j++) fprintf(out, ",%.2f", toy.at(j));

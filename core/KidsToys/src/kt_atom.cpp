@@ -188,6 +188,7 @@ static bool startMotors() {
   return true;
 }
 
+static bool motion = false;  // the motion board was found
 class AtomBody : public Body {
  public:
   void servo(int ch, float us) override {
@@ -227,6 +228,7 @@ class AtomBody : public Body {
     recWant = 0;
     queue(2, 0, pitch);
   }
+  bool feelsLift() override { return motion; }
   int extra(int what) override { return what == 0 ? (int)loudness : wiring.senses ? wiring.senses(what) : 0; }
 };
 static AtomBody body;
@@ -258,7 +260,6 @@ static void feelTouch() {
   }
 }
 
-static bool motion = false;
 static void startMotion() {
   Wire1.beginTransmission(MOTION);
   Wire1.write(0x0F);
@@ -280,15 +281,7 @@ static void feelMotion() {
     uint8_t lo = Wire1.read();
     a[i] = (int16_t)(lo | (Wire1.read() << 8));
   }
-  static int tipped = 0;
-  static bool up = false;
-  bool tip = a[2] < 11000;  // more than about 45 degrees from level (1 g is 16384)
-  tipped = tip == up ? 0 : tipped + 1;
-  if (tipped >= 5) {
-    up = tip;
-    tipped = 0;
-    toy->tell({up ? LIFTED : PUT_DOWN, 0});
-  }
+  toy->feel(a[0] / 16384.0f, a[1] / 16384.0f, a[2] / 16384.0f);
 }
 
 void start(Toy *t, const Clip *c, int count, const Wiring &w) {

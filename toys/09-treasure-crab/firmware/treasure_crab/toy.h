@@ -36,7 +36,6 @@ KT_ACT(crFound, "found it", snd(0, FOUND), say(500, GOTIT), lit(0, 0xFD2, 5000),
 KT_ACT(crPeek, "peek", mv(0, EYES, 28, 400), mv(900, EYES, -10, 500), mv(1600, EYES, 0, 300))
 KT_ACT(crBubble, "bubbles", snd(0, BUBBLES), mv(0, EYES, 12, 300), mv(600, EYES, 0, 300))
 KT_ACT(crClick, "clicks", snd(0, CLICKS), mv(0, CLAW_R, 20, 150), mv(200, CLAW_R, 0, 200))
-KT_ACT(crScuttle, "scuttle", snd(0, CLICKS), GO(0, 55, 55), GO(600, 0, 0), mv(700, EYES, 20, 250), GO(1500, -55, -55), GO(2100, 0, 0), mv(2200, EYES, 0, 250))
 
 class Crab : public Toy {
  public:
@@ -64,11 +63,6 @@ class Crab : public Toy {
     } else if (e.kind == TOUCHED) {
       stopWheels();
       if (!hunting_ && !busy()) play(e.id == 0 ? crPinch : crHide);
-    } else if (e.kind == LIFTED) {
-      carried_ = true;
-      stopWheels();
-    } else if (e.kind == PUT_DOWN) {
-      carried_ = false;
     } else if (e.kind == LOUD) {
       if (!hunting_ && !busy()) play(crHide);
     } else if (e.kind == WOKE) {
@@ -110,14 +104,17 @@ class Crab : public Toy {
   }
   void idle() override {
     if (hunting_) return;
-    static const Act *const some[] = {&crPeek, &crBubble, &crClick, &crScuttle};
-    const Act *a = some[chance(4)];
-    if (a == &crScuttle) rolling(*a); else play(*a);
+    static const Act *const some[] = {&crPeek, &crBubble, &crClick};
+    playOne(some, 3);
   }
+  float tipAngle() const override { return 20; }
+  bool isWheel(int j) const override { return j >= WHEEL_F; }
+  bool movesInHand(int j) const override { return j == EYES; }  // they show how warm the hunt is
   bool hunting() const { return hunting_; }
 
  private:
-  void rolling(const Act &a) { if (!carried_) play(a); else play(crBubble); }
+  // It never rolls in somebody's hands, nor without the motion board that tells it so.
+  void rolling(const Act &a) { play(!held() && body()->feelsLift() ? a : crBubble); }
   void stopWheels() {
     if (busy()) stopAct();
     moveTo(WHEEL_F, 0, 0);
@@ -130,7 +127,7 @@ class Crab : public Toy {
     ask_ = 4;
     body()->clip(START);
   }
-  bool hunting_ = false, carried_ = false;
+  bool hunting_ = false;
   float smooth_ = 0, told_ = 0, ask_ = 0;
   int silent_ = 0;
 };

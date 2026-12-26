@@ -30,6 +30,7 @@ void Toy::tell(const Event &e) {
     if (!person) return;  // noises alone don't wake it
     wake();
   }
+  if (e.kind == LIFTED || e.kind == PUT_DOWN) hold(e.kind == LIFTED);
   if (e.kind == HEARD) body_->hush();  // stops talking to listen
   if (e.kind != SPOKE && e.kind != LET_GO) idleIn_ = quietAfter + chance(40) * 0.1f;
   on(e);
@@ -46,7 +47,7 @@ void Toy::playOne(const Act *const *acts, int n) { play(*acts[chance(n)]); }
 void Toy::stopAct() { act_ = nullptr; }
 
 void Toy::moveTo(int j, float angle, float ms) {
-  if (j < 0 || j >= n_) return;
+  if (j < 0 || j >= n_ || (held_ && !movesInHand(j))) return;
   const Joint &J = joints_[j];
   goal_[j] = clamp(angle, J.lo, J.hi);
   float need = ms > 0 ? fabsf(goal_[j] - pos_[j]) / (ms / 1000) : J.speed;
@@ -54,7 +55,7 @@ void Toy::moveTo(int j, float angle, float ms) {
 }
 
 void Toy::setNow(int j, float angle) {
-  if (j < 0 || j >= n_) return;
+  if (j < 0 || j >= n_ || (held_ && !movesInHand(j))) return;
   goal_[j] = clamp(angle, joints_[j].lo, joints_[j].hi);
   rate_[j] = joints_[j].speed;
 }
@@ -80,6 +81,60 @@ void Toy::wake() {
   act_ = nullptr;
   since_ = 0;
   on({WOKE, 0});
+}
+
+// In somebody's hands every motor switches off at once, so that nothing moves against a face or into hair.
+void Toy::hold(bool on) {
+  bool was = held_;
+  held_ = on;
+  if (on) {
+    act_ = nullptr;
+    for (int j = 0; j < n_; j++) {
+      if (movesInHand(j)) continue;
+      if (isWheel(j)) pos_[j] = joints_[j].home;
+      goal_[j] = pos_[j];
+      body_->servo(joints_[j].channel, 0);
+      live_[j] = false;
+    }
+  } else if (was) {
+    homeAll(700);
+  }
+}
+
+bool Toy::resting() const {
+  for (int j = 0; j < n_; j++)
+    if (live_[j]) return false;
+  return true;
+}
+
+// The motion board may sit any way round: the toy learns which way is up while it stands still after switching on,
+// and doesn't move before that. Later it counts as picked up when it tips too far, or when it is
+// moved about while its own motors rest. It has to be still and upright for a second to count as put down.
+void Toy::feel(float x, float y, float z) {
+  const float in[3] = {x, y, z}, dt = 0.02f;
+  float jerk = 0, long_ = 0, along = 0;
+  for (int i = 0; i < 3; i++) {
+    now_[i] += (in[i] - now_[i]) * 0.3f;
+    slow_[i] += (in[i] - slow_[i]) * 0.04f;
+    jerk += (now_[i] - slow_[i]) * (now_[i] - slow_[i]);
+    long_ += now_[i] * now_[i];
+    along += now_[i] * up_[i];
+  }
+  jerk = sqrtf(jerk);
+  calm_ = jerk < 0.05f ? calm_ + dt : 0;
+  if (!knows_) {
+    if (!held_) tell({LIFTED, 0});
+    if (calm_ < 2 || long_ < 0.6f || long_ > 1.5f) return;
+    for (int i = 0; i < 3; i++) up_[i] = slow_[i] / sqrtf(long_);
+    knows_ = true;
+    tell({PUT_DOWN, 0});
+    return;
+  }
+  float angle = acosf(clamp(along / (sqrtf(long_) + 1e-6f), -1, 1)) * 57.296f;
+  tilt_ = angle > tipAngle() ? tilt_ + dt : 0;
+  shake_ = resting() && jerk > 0.06f ? shake_ + dt : shake_ > 0 ? shake_ - dt * 0.5f : 0;
+  if (!held_ && (tilt_ > 0.1f || shake_ > 0.4f)) tell({LIFTED, 0});
+  else if (held_ && calm_ > 1 && angle < 12) { shake_ = 0; tell({PUT_DOWN, 0}); }
 }
 
 // Four AA cells. Below about 1.05 V each they are empty, and going on would harm them.
@@ -134,7 +189,7 @@ void Toy::tick(float dt) {
       send(j);
     } else {
       still_[j] += dt;
-      bool keep = joints_[j].holds && !asleep_ && legs_ < LEGS_OFF_AFTER;
+      bool keep = joints_[j].holds && !held_ && !asleep_ && legs_ < LEGS_OFF_AFTER;
       if (keep && !live_[j]) send(j);
       if (!keep && live_[j] && still_[j] > REST_AFTER) {
         body_->servo(joints_[j].channel, 0);
