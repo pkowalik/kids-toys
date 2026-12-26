@@ -1,0 +1,5 @@
+0.5 hear hello parrot
+6 hear copy me
+17 hear dance parrot
+22 hear tell me a joke
+28 end

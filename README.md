@@ -11,12 +11,12 @@ Say "walk on" to the unicorn. Teach the puppy a trick. Roar at the dinosaur, and
 | *3D files coming soon* | **[Puppy trainer](toys/03-puppy-trainer)** | Learns the tricks a child pats it for. Its program is ready | 7 |
 | *3D files coming soon* | **[Stompy dinosaur](toys/04-stompy-dinosaur)** | Waddles, stomps, answers a roar. Its program is ready | 6 |
 | <img src="toys/05-story-owl/docs/toy.jpg" width="170"> | **[Story owl](toys/05-story-owl)** | Tells stories, and the child decides what happens | 3 |
-| *3D files coming soon* | **[Copycat parrot](toys/06-copycat-parrot)** | Repeats what you say in a silly voice. Its program is ready | 4 |
-| *3D files coming soon* | **[Simon Says robot](toys/07-simon-robot)** | Sees who moved when Simon didn't say so. Its program is ready | 4 |
+| <img src="toys/06-copycat-parrot/docs/toy.jpg" width="170"> | **[Copycat parrot](toys/06-copycat-parrot)** | Repeats what you say in a silly voice | 4 |
+| <img src="toys/07-simon-robot/docs/toy.jpg" width="170"> | **[Simon Says robot](toys/07-simon-robot)** | Sees who moved when Simon didn't say so | 4 |
 | <img src="toys/08-bedtime-bear/docs/toy.jpg" width="170"> | **[Bedtime bear](toys/08-bedtime-bear)** | Breathes slowly, hums, tells tiny stories | 2 |
 | *3D files coming soon* | **[Treasure crab](toys/09-treasure-crab)** | "Warmer! Colder!" on a treasure hunt. Its program is ready | 5 |
 
-> **Status:** 3 of the nine toys are complete with 3D files, the rest are coming. They are designed, programmed and simulated, but **nobody has built one yet**. They are meant for ages 4 and up with an adult nearby. Read [Safety](docs/SAFETY.md) before a child plays with one, and have somebody who knows electronics check your wiring.
+> **Status:** 5 of the nine toys are complete with 3D files, the rest are coming. They are designed, programmed and simulated, but **nobody has built one yet**. They are meant for ages 4 and up with an adult nearby. Read [Safety](docs/SAFETY.md) before a child plays with one, and have somebody who knows electronics check your wiring.
 
 ## Why they're different
 

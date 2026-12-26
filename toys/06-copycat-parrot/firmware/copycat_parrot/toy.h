@@ -6,7 +6,7 @@ using namespace kt;
 
 enum ParrotJoint { NOD, BEAK, WINGS, SWAY };
 //                                  name        plug lo   hi  home speed sign mid holds
-static const Joint PARROT_JOINTS[] = {{"head_nod", 0, -20, 11, 0, 200, 1, 0, false},
+static const Joint PARROT_JOINTS[] = {{"head_nod", 0, -20, 5, 0, 200, 1, 0, false},
                                       {"beak", 1, 0, 8, 0, 300, 1, 4, false},
                                       {"wings", 2, 0, 45, 0, 300, 1, 22, false},
                                       {"sway", 3, -15, 15, 0, 90, 1, 0, false}};
@@ -16,18 +16,18 @@ static const Phrase PARROT_PHRASES[] = {{P_HELLO, "hello parrot"},     {P_COPY, 
                                         {P_DANCE, "let us dance"},     {P_PRETTY, "pretty bird"},    {P_CRACKER, "want a cracker"}, {P_JOKE, "tell me a joke"}, {P_JOKE, "another joke"},
                                         {P_SQUAWK, "make a noise"},    {P_FLY, "flap your wings"},   {P_NIGHT, "good night parrot"}, {P_QUIET, "be quiet parrot"}};
 
-KT_ACT(paHello, "hello", snd(0, SQUAWK), mv(0, WINGS, 45, 200), mv(400, WINGS, 0, 300), mv(500, NOD, 11, 150), mv(700, NOD, -10, 150), mv(900, NOD, 0, 150), say(500, HELLO))
+KT_ACT(paHello, "hello", snd(0, SQUAWK), mv(0, WINGS, 45, 200), mv(400, WINGS, 0, 300), mv(500, NOD, 5, 150), mv(700, NOD, -10, 150), mv(900, NOD, 0, 150), say(500, HELLO))
 KT_ACT(paReady, "your turn", mv(0, NOD, -12, 200), mv(0, SWAY, 12, 400), say(0, READY), then(1500, 1))
-KT_ACT(paDance, "dance", snd(0, FANFARE), lit(0, 0xF6F, 4500), mv(0, SWAY, 15, 280), mv(0, NOD, 11, 200), mv(300, NOD, -12, 200), mv(300, SWAY, -15, 400), mv(600, NOD, 11, 200), mv(750, SWAY, 15, 400),
+KT_ACT(paDance, "dance", snd(0, FANFARE), lit(0, 0xF6F, 4500), mv(0, SWAY, 15, 280), mv(0, NOD, 5, 200), mv(300, NOD, -12, 200), mv(300, SWAY, -15, 400), mv(600, NOD, 5, 200), mv(750, SWAY, 15, 400),
        mv(900, NOD, -12, 200), snd(900, FANFARE), mv(1200, SWAY, -15, 400), mv(1200, WINGS, 45, 200), mv(1450, WINGS, 0, 200), mv(1650, SWAY, 15, 400), mv(1700, WINGS, 45, 200), mv(1950, WINGS, 0, 200),
-       snd(1900, FANFARE), mv(2100, SWAY, -15, 400), mv(2100, NOD, 11, 200), mv(2400, NOD, -12, 200), mv(2700, SWAY, 0, 300), mv(2700, NOD, 0, 300), snd(3000, SQUAWK))
+       snd(1900, FANFARE), mv(2100, SWAY, -15, 400), mv(2100, NOD, 5, 200), mv(2400, NOD, -12, 200), mv(2700, SWAY, 0, 300), mv(2700, NOD, 0, 300), snd(3000, SQUAWK))
 KT_ACT(paPretty, "proud", mv(0, WINGS, 30, 400), mv(0, NOD, -18, 400), say(200, PRETTY), mv(2200, WINGS, 0, 500), mv(2200, NOD, 0, 400), snd(2300, WHISTLE))
-KT_ACT(paCracker, "cracker", mv(0, SWAY, 10, 250), mv(300, SWAY, -10, 350), say(100, CRACKER), snd(2300, MUNCH), mv(2300, NOD, 11, 200), mv(2700, NOD, -3, 200), mv(3100, NOD, 11, 200), mv(3500, NOD, 0, 300), mv(700, SWAY, 0, 250))
+KT_ACT(paCracker, "cracker", mv(0, SWAY, 10, 250), mv(300, SWAY, -10, 350), say(100, CRACKER), snd(2300, MUNCH), mv(2300, NOD, 5, 200), mv(2700, NOD, -3, 200), mv(3100, NOD, 5, 200), mv(3500, NOD, 0, 300), mv(700, SWAY, 0, 250))
 KT_ACT(paSquawk, "squawk", snd(0, SQUAWK), mv(0, NOD, -15, 120), mv(0, WINGS, 30, 150), snd(300, SQUAWK), mv(500, WINGS, 0, 200), mv(500, NOD, 0, 200))
 KT_ACT(paFly, "flap", snd(0, FLUTTER), mv(0, WINGS, 45, 160), mv(200, WINGS, 5, 160), mv(400, WINGS, 45, 160), mv(600, WINGS, 5, 160), mv(800, WINGS, 45, 160), mv(1000, WINGS, 0, 200), snd(1100, SQUAWK))
 KT_ACT(paWhistle, "whistle", snd(0, WHISTLE), mv(0, SWAY, 8, 400), mv(500, SWAY, 0, 400))
 KT_ACT(paTilt, "tilt", mv(0, SWAY, -13, 350), mv(900, SWAY, 0, 400))
-KT_ACT(paPreen, "preen", mv(0, NOD, 11, 400), mv(0, WINGS, 18, 300), snd(500, CLICKS), mv(700, NOD, 0, 150), mv(850, NOD, 11, 150), mv(1000, NOD, 0, 150), mv(1300, NOD, 0, 400), mv(1300, WINGS, 0, 400))
+KT_ACT(paPreen, "preen", mv(0, NOD, 5, 400), mv(0, WINGS, 18, 300), snd(500, CLICKS), mv(700, NOD, 0, 150), mv(850, NOD, 5, 150), mv(1000, NOD, 0, 150), mv(1300, NOD, 0, 400), mv(1300, WINGS, 0, 400))
 KT_ACT(paStartle, "startled", snd(0, SQUAWK), mv(0, WINGS, 45, 120), mv(0, NOD, -20, 120), mv(900, WINGS, 0, 400), mv(900, NOD, 0, 400))
 
 class Parrot : public Toy {
@@ -66,7 +66,7 @@ class Parrot : public Toy {
       turns_ = 0;
       listening_ = 0;
       body()->clip(NIGHT);
-      moveTo(NOD, 11, 1500);
+      moveTo(NOD, 5, 1500);
       moveTo(WINGS, 0, 500);
       moveTo(SWAY, 0, 500);
     } else if (e.kind == SPOKE) {

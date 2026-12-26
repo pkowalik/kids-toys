@@ -67,7 +67,7 @@ def build(d, shapes, groups, walk=False, force=0.17, wall="#bfe3df", floor="#e9d
     w.add_light(pos=[-.7, -1.2, 1.9], dir=[.4, .6, -1], diffuse=[.55] * 3, castshadow=False, type=mujoco.mjtLightType.mjLIGHT_DIRECTIONAL)
     m = s.add_material(name="floor", rgba=rgba(floor))
     m.reflectance = 0.04
-    w.add_geom(name="floor", type=mujoco.mjtGeom.mjGEOM_PLANE, size=[4, 4, .1], material="floor", friction=[.8, .01, .001])
+    w.add_geom(name="floor", type=mujoco.mjtGeom.mjGEOM_PLANE, size=[4, 4, .1], material="floor", friction=[.8, .01, .001], conaffinity=3)
     w.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[4, .02, 1.6], pos=[0, 1.3, 1.6], rgba=rgba(wall), contype=0, conaffinity=0)
     w.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[4, .015, .045], pos=[0, 1.27, .045], rgba=[1, 1, 1, 1], contype=0, conaffinity=0)
     w.add_geom(type=mujoco.mjtGeom.mjGEOM_CYLINDER, size=[.42, .002, 0], pos=[0, 0, 0], rgba=rgba("#f6f1e7"), contype=0, conaffinity=0)
@@ -130,6 +130,11 @@ def build(d, shapes, groups, walk=False, force=0.17, wall="#bfe3df", floor="#e9d
             me.uservert = sole.ravel()
             me.inertia = mujoco.mjtMeshInertia.mjMESH_INERTIA_CONVEX
             body.add_geom(type=mujoco.mjtGeom.mjGEOM_MESH, meshname=f"sole{n}", rgba=[0, 0, 0, 0], group=4, friction=[.8, .01, .001], mass=0)
+        if walk:  # everything can rest on the floor, for sitting and lying down
+            me = s.add_mesh(name=f"hull{n}")
+            me.uservert = P[:: max(1, len(P) // 4000)].ravel()
+            me.inertia = mujoco.mjtMeshInertia.mjMESH_INERTIA_CONVEX
+            body.add_geom(type=mujoco.mjtGeom.mjGEOM_MESH, meshname=f"hull{n}", rgba=[0, 0, 0, 0], group=5, contype=2, conaffinity=0, friction=[.4, .01, .001], mass=0)
         bodies.append(body)
     return s.compile(), jnames
 
@@ -198,7 +203,7 @@ def main():
     cam = mujoco.MjvCamera()
     cam.distance, cam.azimuth, cam.elevation = o.distance or top * 3.1, o.azimuth, o.elevation
     see = mujoco.MjvOption()
-    see.geomgroup[4] = 0
+    see.geomgroup[4] = see.geomgroup[5] = 0
     ren = None if o.report else mujoco.Renderer(model, H, W)
     pipe = None
     if ren and o.still is None:
