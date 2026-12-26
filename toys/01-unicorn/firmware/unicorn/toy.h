@@ -77,7 +77,7 @@ class Unicorn : public Toy {
         break;
       case TOUCHED:
         if (going()) halt();
-        play(e.id == 0 ? unPet : unMunch);  // neck: petted. nose: a carrot
+        play(e.id == 0 ? unSwish : unPet);  // 0: a pat on the back. 1: its neck is stroked
         break;
       case LOUD:
         if (!going()) play(unStartle);

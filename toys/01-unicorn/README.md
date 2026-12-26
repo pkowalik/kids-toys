@@ -17,8 +17,9 @@ Looks like a unicorn, behaves like a horse. It walks and trots on its own four l
 | “Hello unicorn” | Pricks up its ears, neighs and nods |
 | “Walk on”, “trot unicorn” | Sets off. “Whoa” stops it |
 | “Are you hungry?” | Nods and paws the ground |
-| “Have a carrot”, or touch its nose | Sniffs and munches |
-| Pet its neck | Leans in, swishes its tail, glows softly |
+| “Have a carrot” | Sniffs and munches |
+| Stroke its neck | Leans in, swishes its tail, glows softly |
+| Pat its back | Swishes its tail |
 | “Take a bow”, “dance unicorn” | Does just that |
 | A sudden loud noise | Startles, looks around, calms down |
 | Nothing for a while | Grazes, flicks its ears, rests a leg, then dozes off |

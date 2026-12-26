@@ -1,0 +1,6 @@
+0.5 hear hello dinosaur
+4 hear walk dinosaur
+12 loud
+18 hear stomp your feet
+23 hear dance dinosaur
+28 end

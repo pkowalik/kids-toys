@@ -1,0 +1,8 @@
+0.5 hear hello crab
+5 hear go left
+8 hear dance crab
+13 hear find the treasure
+14 extra 1 12
+22 extra 1 45
+28 extra 1 97
+38 end
